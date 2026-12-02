@@ -6,334 +6,541 @@
   <title>Aula Virtual | Protección Civil, Gestión Integral del Riesgo y Bomberos · Tonatico</title>
   <style>
     :root {
-      --guinda: #6a1b2d;
-      --guinda-oscuro: #46101c;
-      --naranja: #d95d1e;
-      --naranja-claro: #fff3eb;
-      --verde: #1b6b43;
-      --verde-claro: #e9f7ef;
-      --gris-bg: #f4f5f7;
+      /* Paleta oficial Protección Civil */
+      --verde: #008c45;
+      --verde-oscuro: #006b34;
+      --verde-profundo: #004d25;
+      --verde-claro: #e8f7ee;
+      --verde-suave: #c5ead3;
+      --naranja: #f47b20;
+      --naranja-oscuro: #d9630a;
+      --naranja-claro: #fff2e5;
+      --rojo: #c1121f;
+      --rojo-claro: #fdecec;
+      --texto: #16261e;
+      --muted: #5a6b62;
+      --borde: #d7e2db;
+      --gris-bg: #f3f7f4;
       --blanco: #ffffff;
-      --texto: #1e242b;
-      --muted: #5c6672;
-      --borde: #dce1e7;
+      --sombra: 0 4px 16px rgba(0, 77, 37, 0.06);
+      --sombra-lg: 0 14px 34px rgba(0, 77, 37, 0.14);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--gris-bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      background-color: var(--gris-bg);
+      background-image:
+        radial-gradient(circle at 0% 0%, rgba(0,140,69,0.07), transparent 42%),
+        radial-gradient(circle at 100% 0%, rgba(244,123,32,0.07), transparent 42%);
+      background-attachment: fixed;
       color: var(--texto);
-      line-height: 1.5;
+      line-height: 1.55;
+      min-height: 100vh;
     }
-
+    /* ============ HEADER ============ */
     header {
-      background: linear-gradient(135deg, var(--guinda-oscuro), var(--guinda));
-      color: var(--blanco);
-      padding: 20px 18px;
-      border-bottom: 4px solid var(--naranja);
+      background: linear-gradient(135deg, var(--verde-profundo) 0%, var(--verde-oscuro) 55%, var(--verde) 100%);
+      color: #fff;
+      padding: 26px 18px 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 77, 37, 0.28);
     }
-
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(45deg, var(--naranja) 0 18px, var(--naranja-oscuro) 18px 36px);
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(244,123,32,0.28), transparent 45%),
+        radial-gradient(circle at 8% 92%, rgba(255,255,255,0.09), transparent 40%);
+      pointer-events: none;
+    }
     .header-inner {
-      max-width: 960px;
+      max-width: 1000px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 18px;
+      position: relative;
+      z-index: 1;
     }
-
+    .brand { display: flex; gap: 14px; align-items: flex-start; }
+    .brand-mark {
+      width: 58px; height: 58px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,0.12);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 15px;
+      display: flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(6px);
+    }
+    .brand-mark svg { width: 32px; height: 32px; fill: #fff; }
     .badge-top {
-      display: inline-block;
-      background: rgba(255,255,255,0.14);
-      padding: 4px 10px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--naranja);
+      color: #fff;
+      padding: 4px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
     }
-
-    h1 { font-size: 21px; line-height: 1.25; }
-    .subtitulo { font-size: 13px; opacity: 0.92; margin-top: 4px; }
-
+    h1 { font-size: 22px; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; }
+    .subtitulo { font-size: 13px; opacity: 0.92; margin-top: 6px; font-weight: 500; }
     .folio-pill {
-      background: var(--blanco);
-      color: var(--guinda-oscuro);
-      padding: 8px 14px;
-      border-radius: 10px;
+      background: #fff;
+      color: var(--verde-oscuro);
+      padding: 10px 16px;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      border: 2px solid var(--naranja);
+      white-space: nowrap;
     }
-
+    /* ============ LAYOUT ============ */
     main {
-      max-width: 960px;
-      margin: 20px auto;
-      padding: 0 14px 40px;
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
     }
-
     .card {
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--sombra);
+      animation: rise .35s ease both;
     }
-
+    @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    /* ============ AVISO ============ */
     .aviso-uipc {
-      background: var(--naranja-claro);
-      border-left: 5px solid var(--naranja);
-      padding: 14px 16px;
-      border-radius: 8px;
-      margin-bottom: 14px;
+      display: flex;
+      gap: 14px;
+      background: linear-gradient(135deg, var(--naranja-claro), #fff9f3);
+      border-left: 6px solid var(--naranja);
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-bottom: 20px;
       font-size: 14px;
+      box-shadow: 0 4px 14px rgba(244,123,32,0.1);
     }
-
-    .aviso-uipc strong { color: var(--guinda-oscuro); }
-
+    .aviso-uipc .ico {
+      flex-shrink: 0;
+      width: 34px; height: 34px;
+      background: var(--naranja);
+      color: #fff;
+      border-radius: 9px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .aviso-uipc .ico svg { width: 20px; height: 20px; fill: #fff; }
+    .aviso-uipc strong { color: var(--verde-profundo); }
+    /* ============ EJES ============ */
     .ejes-gir {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
     }
-
     .eje-box {
       background: var(--blanco);
       border: 1px solid var(--borde);
-      border-top: 4px solid var(--guinda);
-      border-radius: 10px;
-      padding: 12px 14px;
+      border-top: 4px solid var(--verde);
+      border-radius: 12px;
+      padding: 16px;
       font-size: 13px;
+      position: relative;
+      box-shadow: var(--sombra);
+      transition: transform .18s ease, box-shadow .18s ease;
     }
-
+    .eje-box:hover { transform: translateY(-3px); box-shadow: var(--sombra-lg); }
+    .eje-box .num {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      width: 30px; height: 30px;
+      background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .eje-box:nth-child(2) { border-top-color: var(--naranja); }
+    .eje-box:nth-child(2) .num { background: var(--naranja-claro); color: var(--naranja-oscuro); }
+    .eje-box:nth-child(3) { border-top-color: var(--verde-oscuro); }
     .eje-box strong {
       display: block;
-      color: var(--guinda-oscuro);
+      color: var(--verde-profundo);
       font-size: 14px;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
-
+    /* ============ TIPOGRAFÍA ============ */
     h2 {
       font-size: 18px;
-      color: var(--guinda);
-      margin-bottom: 12px;
+      color: var(--verde-profundo);
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800;
     }
-
-    h3 {
-      font-size: 16px;
-      margin-bottom: 8px;
-      color: var(--texto);
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px; height: 20px;
+      background: var(--naranja);
+      border-radius: 3px;
     }
-
+    h3 { font-size: 15.5px; margin-bottom: 8px; color: var(--texto); font-weight: 700; }
+    /* ============ FORMULARIO ============ */
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 14px;
     }
-
     label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--texto);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--verde-profundo);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-
     input, select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--borde);
-      border-radius: 8px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
       font-size: 14px;
-      background: var(--blanco);
+      background: #fff;
       color: var(--texto);
+      transition: border-color .15s, box-shadow .15s;
+      font-family: inherit;
     }
-
+    input:hover, select:hover { border-color: var(--verde-suave); }
     input:focus, select:focus {
-      outline: 2px solid var(--naranja);
-      border-color: var(--naranja);
+      outline: none;
+      border-color: var(--verde);
+      box-shadow: 0 0 0 4px rgba(0,140,69,0.14);
     }
-
+    /* ============ BOTONES ============ */
     .btn {
-      display: inline-block;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       border: none;
-      border-radius: 8px;
-      padding: 11px 18px;
+      border-radius: 10px;
+      padding: 12px 20px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.05s ease, opacity 0.15s ease;
+      transition: transform .05s ease, box-shadow .15s ease, background .15s ease, opacity .15s ease;
+      font-family: inherit;
+      line-height: 1.2;
     }
-
-    .btn:active { transform: scale(0.99); }
+    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
     .btn-primario {
-      background: var(--guinda);
-      color: var(--blanco);
+      background: linear-gradient(135deg, var(--verde), var(--verde-oscuro));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0,140,69,0.32);
     }
-
+    .btn-primario:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(0,140,69,0.42); }
     .btn-naranja {
-      background: var(--naranja);
-      color: var(--blanco);
+      background: linear-gradient(135deg, var(--naranja), var(--naranja-oscuro));
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(244,123,32,0.32);
     }
-
+    .btn-naranja:hover:not(:disabled) { box-shadow: 0 6px 20px rgba(244,123,32,0.42); }
     .btn-secundario {
-      background: #e9edf2;
-      color: var(--texto);
+      background: #eef3f0;
+      color: var(--verde-profundo);
+      border: 1.5px solid var(--borde);
     }
-
+    .btn-secundario:hover:not(:disabled) { background: #e3ece6; }
+    /* ============ PROGRESO ============ */
+    .progress-wrap {
+      background: #f7faf8;
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0 18px;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12.5px; font-weight: 700;
+      color: var(--verde-profundo);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .progress-track {
+      height: 10px;
+      background: #e2ece6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--verde), var(--naranja));
+      border-radius: 999px;
+      transition: width .45s cubic-bezier(.4,0,.2,1);
+    }
+    /* ============ MÓDULOS ============ */
     .modulos-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 6px;
     }
-
     .modulo-box {
-      border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 14px;
-      background: #fafbfc;
+      border: 1.5px solid var(--borde);
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 14px;
+      position: relative;
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
-
+    .modulo-box:hover:not(.bloqueado) { transform: translateY(-3px); box-shadow: var(--sombra-lg); border-color: var(--verde-suave); }
     .modulo-box.aprobado {
       border-color: var(--verde);
+      background: linear-gradient(135deg, var(--verde-claro), #f8fdfa);
+    }
+    .modulo-box.bloqueado { opacity: 0.62; background: #f8faf9; }
+    .modulo-head { display: flex; gap: 12px; align-items: flex-start; }
+    .modulo-num {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 11px;
       background: var(--verde-claro);
+      color: var(--verde-oscuro);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      border: 1.5px solid var(--verde-suave);
     }
-
-    .modulo-box.bloqueado {
-      opacity: 0.65;
-    }
-
+    .modulo-box.aprobado .modulo-num { background: var(--verde); color: #fff; border-color: var(--verde-oscuro); }
+    .modulo-box.bloqueado .modulo-num { background: #e7ecea; color: var(--muted); border-color: var(--borde); }
     .estado-tag {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
       width: fit-content;
     }
-
-    .tag-pendiente { background: #fff0c2; color: #7a5200; }
-    .tag-aprobado { background: #c8edd8; color: var(--verde); }
-    .tag-bloqueado { background: #e2e6ec; color: var(--muted); }
-
+    .estado-tag::before {
+      content: "";
+      width: 6px; height: 6px; border-radius: 50%;
+      background: currentColor;
+    }
+    .tag-pendiente { background: var(--naranja-claro); color: var(--naranja-oscuro); }
+    .tag-aprobado { background: var(--verde-claro); color: var(--verde-oscuro); }
+    .tag-bloqueado { background: #e9eeeb; color: var(--muted); }
+    /* ============ CONTENIDO LECCIÓN ============ */
     .leccion-contenido {
-      background: #f9fafb;
+      background: linear-gradient(180deg, #f8fbf9, #ffffff);
       border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 16px;
-      margin: 14px 0;
+      border-left: 4px solid var(--verde);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 14px 0 20px;
       font-size: 14px;
     }
-
-    .leccion-contenido ul {
-      margin-left: 20px;
-      margin-top: 8px;
-    }
-
+    .leccion-contenido p { margin-bottom: 10px; }
+    .leccion-contenido ul { margin-left: 20px; margin-top: 8px; }
+    .leccion-contenido li { margin-bottom: 6px; }
+    .leccion-contenido strong { color: var(--verde-profundo); }
     .guia-uipc-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 8px;
-      background: var(--naranja-claro);
-      border: 1px solid #f5c7a8;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--naranja-claro), #fffaf5);
+      border: 1.5px solid #f8cba6;
+      border-left: 4px solid var(--naranja);
       font-size: 13px;
     }
-
+    .guia-uipc-box strong { color: var(--naranja-oscuro); }
+    /* ============ PREGUNTAS ============ */
     .pregunta-card {
       border: 1px solid var(--borde);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: var(--blanco);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fff;
     }
-
+    .pregunta-card > p { font-weight: 700 !important; font-size: 14.5px !important; margin-bottom: 10px; }
     .opcion-label {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
-      padding: 8px 10px;
-      border: 1px solid #e5e9ef;
-      border-radius: 8px;
-      margin-top: 6px;
+      gap: 10px;
+      padding: 11px 14px;
+      border: 1.5px solid #e4eae7;
+      border-radius: 10px;
+      margin-top: 8px;
       cursor: pointer;
       font-weight: 400;
+      transition: border-color .15s, background .15s;
+      background: #fff;
     }
-
-    .opcion-label input { width: auto; margin-top: 3px; }
-
+    .opcion-label:hover { border-color: var(--verde-suave); background: #fafdfb; }
+    .opcion-label input { width: auto; margin-top: 3px; accent-color: var(--verde); }
+    .opcion-label:has(input:checked) {
+      border-color: var(--verde);
+      background: var(--verde-claro);
+      box-shadow: 0 0 0 3px rgba(0,140,69,0.12);
+    }
+    /* ============ RESULTADOS ============ */
     .resultado-box {
-      padding: 16px;
-      border-radius: 10px;
-      margin-top: 14px;
+      padding: 16px 18px;
+      border-radius: 12px;
+      margin-top: 16px;
       font-size: 14px;
+      border-left: 5px solid;
+      animation: rise .3s ease both;
     }
-
-    .res-ok { background: var(--verde-claro); border: 1px solid var(--verde); color: #12472c; }
-    .res-fail { background: #fdecec; border: 1px solid #c92a2a; color: #7c1515; }
-
+    .res-ok { background: var(--verde-claro); border-color: var(--verde); color: #0d4a28; }
+    .res-fail { background: var(--rojo-claro); border-color: var(--rojo); color: #7c1515; }
+    /* ============ PASE / CERTIFICADO ============ */
     .pase-box {
       border: 2px dashed var(--verde);
-      background: var(--verde-claro);
-      border-radius: 12px;
-      padding: 18px;
-      margin-top: 14px;
+      background:
+        linear-gradient(#fff, #fff) padding-box,
+        linear-gradient(135deg, var(--verde), var(--naranja)) border-box;
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+      position: relative;
+      overflow: hidden;
     }
-
-    .hidden { display: none; }
-    .msg-error { color: #b42318; font-size: 13px; margin-top: 8px; font-weight: 600; }
-    .nota-pequena { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pase-box::before {
+      content: "APROBADO";
+      position: absolute;
+      top: 18px; right: -34px;
+      transform: rotate(35deg);
+      background: var(--naranja);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      padding: 4px 40px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .pase-box h3 {
+      color: var(--verde-profundo);
+      font-size: 17px;
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pase-box h3::before {
+      content: "✓";
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px;
+      background: var(--verde);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .pase-folio {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      background: var(--verde-claro);
+      color: var(--verde-profundo);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    /* ============ UTILIDADES ============ */
+    .hidden { display: none !important; }
+    .msg-error { color: var(--rojo); font-size: 13px; margin-top: 10px; font-weight: 600; }
+    .nota-pequena { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    .helper { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .divider { height: 1px; background: var(--borde); margin: 18px 0; }
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 640px) {
+      header { padding: 22px 14px 24px; }
+      h1 { font-size: 18px; }
+      .brand-mark { width: 46px; height: 46px; border-radius: 12px; }
+      .brand-mark svg { width: 26px; height: 26px; }
+      .folio-pill { padding: 8px 12px; font-size: 12px; }
+      main { padding: 0 12px 48px; }
+      .card { padding: 18px; border-radius: 14px; }
+      .btn { width: 100%; }
+      .card .btn-secundario + .btn-secundario { margin-top: 6px; }
+    }
   </style>
 </head>
 <body>
-
   <header>
     <div class="header-inner">
-      <div>
-        <div class="badge-top">CMPC-GIRyBT TONATICO · CAPACITACIÓN TEÓRICO-PRÁCTICA</div>
-        <h1>Aula Virtual de Protección Civil, Gestión Integral del Riesgo y Bomberos</h1>
-        <div class="subtitulo">Negocios, Escuelas y Ciudadanía · Aprobación mínima del 85% para práctica operativa</div>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2 4 5v6.1c0 5.1 3.4 9.7 8 11 4.6-1.3 8-5.9 8-11V5l-8-3zm-1.2 13.6-3.1-3.1 1.4-1.4 1.7 1.7 4.1-4.1 1.4 1.4-5.5 5.5z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="badge-top">CMPC-GIRyBT Tonatico</div>
+          <h1>Aula Virtual de Protección Civil, Gestión Integral del Riesgo y Bomberos</h1>
+          <div class="subtitulo">Negocios, Escuelas y Ciudadanía · Aprobación mínima del 85% para práctica operativa</div>
+        </div>
       </div>
       <div id="pillFolio" class="folio-pill hidden">Folio: <span id="lblFolioHeader">—</span></div>
     </div>
   </header>
-
   <main>
     <div class="aviso-uipc">
-      <strong>Primero teoría (mínimo 85%), después práctica operativa:</strong> En esta aula adquieres las bases de la <strong>Gestión Integral del Riesgo</strong> y, al aprobar los módulos, el equipo operativo de <strong>Protección Civil, Gestión Integral del Riesgo y Bomberos (CMPC-GIRyBT) Tonatico</strong> refuerza tus conocimientos en campo. Parte esencial de esta capacitación es orientar la <strong>Constitución de Unidades Internas de Protección Civil (UIPC)</strong> en negocios, escuelas y centros de trabajo.
+      <div class="ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2 1 21h22L12 2zm0 6.5L18 19H6l6-10.5zM11 11v4h2v-4h-2zm0 5.2v2h2v-2h-2z"/></svg>
+      </div>
+      <div>
+        <strong>Primero teoría (mínimo 85%), después práctica operativa:</strong> En esta aula adquieres las bases de la <strong>Gestión Integral del Riesgo</strong> y, al aprobar los módulos, el equipo operativo de <strong>Protección Civil, Gestión Integral del Riesgo y Bomberos (CMPC-GIRyBT) Tonatico</strong> refuerza tus conocimientos en campo. Parte esencial de esta capacitación es orientar la <strong>Constitución de Unidades Internas de Protección Civil (UIPC)</strong> en negocios, escuelas y centros de trabajo.
+      </div>
     </div>
-
     <div class="ejes-gir" aria-label="Ejes de Gestión Integral del Riesgo">
       <div class="eje-box">
-        <strong>1. Prevención y Reducción</strong>
+        <div class="num">1</div>
+        <strong>Prevención y Reducción</strong>
         Identificación de peligros y vulnerabilidades, señalética, rutas de evacuación y constitución de UIPC.
       </div>
       <div class="eje-box">
-        <strong>2. Auxilio y Respuesta</strong>
+        <div class="num">2</div>
+        <strong>Auxilio y Respuesta</strong>
         Actuación inicial segura, control de conatos, primeros auxilios y enlace operativo al 721 141 0954 / 911.
       </div>
       <div class="eje-box">
-        <strong>3. Recuperación y Continuidad</strong>
+        <div class="num">3</div>
+        <strong>Recuperación y Continuidad</strong>
         Evaluación posterior, orden en el inmueble y respaldo para la conformación y continuidad de la UIPC.
       </div>
     </div>
-
     <!-- PASO 1: REGISTRO O CONSULTA DE FOLIO -->
     <section id="seccionRegistro" class="card">
-      <h2>1. Registro de Participante o Consulta de Folio</h2>
-      <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
+      <h2>Registro de Participante o Consulta de Folio</h2>
+      <p class="helper">
         Completa tus datos para iniciar el aula de Protección Civil, Gestión Integral del Riesgo y Bomberos o ingresa tu folio si ya estabas registrado.
       </p>
-
       <form id="formRegistro">
         <div class="grid-2">
           <div>
@@ -369,20 +576,20 @@
             </select>
           </div>
         </div>
-
         <div style="margin-top:14px;">
           <label for="establecimiento">Nombre del negocio, escuela o institución (si aplica)</label>
           <input type="text" id="establecimiento" placeholder="Ej. Primaria Benito Juárez / Abarrotes Tonatico" />
         </div>
-
-        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
-          <button type="submit" id="btnRegistrar" class="btn btn-primario">Iniciar Aula Virtual</button>
+        <div style="margin-top:18px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="submit" id="btnRegistrar" class="btn btn-primario">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+            Iniciar Aula Virtual
+          </button>
           <button type="button" id="btnToggleConsulta" class="btn btn-secundario">Ya tengo folio</button>
         </div>
         <div id="errorRegistro" class="msg-error"></div>
       </form>
-
-      <div id="cajaConsultaFolio" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--borde);">
+      <div id="cajaConsultaFolio" class="hidden" style="margin-top:18px; padding-top:16px; border-top:1px solid var(--borde);">
         <label for="inputFolioConsulta">Ingresa tu folio de alumno (Ej. AV-TON-2026-0001)</label>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <input type="text" id="inputFolioConsulta" style="max-width:280px;" placeholder="AV-TON-2026-0001" />
@@ -390,58 +597,58 @@
         </div>
       </div>
     </section>
-
     <!-- PASO 2: PANEL DE MÓDULOS -->
     <section id="seccionModulos" class="card hidden">
-      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:12px;">
         <div>
-          <h2>2. Módulos Teóricos — Gestión Integral del Riesgo y UIPC (Mínimo 85%)</h2>
+          <h2 style="margin-bottom:6px;">Módulos Teóricos · Gestión Integral del Riesgo y UIPC</h2>
           <p style="font-size:13px; color:var(--muted);">
-            Participante: <strong id="infoNombre">—</strong> · Sector: <strong id="infoSector">—</strong> · Motivo: <strong id="infoMotivo">—</strong>
+            Participante: <strong id="infoNombre" style="color:var(--verde-profundo);">—</strong> · Sector: <strong id="infoSector" style="color:var(--verde-profundo);">—</strong> · Motivo: <strong id="infoMotivo" style="color:var(--verde-profundo);">—</strong>
           </p>
         </div>
         <button type="button" id="btnCambiarAlumno" class="btn btn-secundario">Cambiar / Salir</button>
       </div>
-
+      <div class="progress-wrap">
+        <div class="progress-info">
+          <span>Progreso general</span>
+          <span id="progresoTexto">0 / 4 módulos aprobados</span>
+        </div>
+        <div class="progress-track"><div id="progresoBarra" class="progress-bar"></div></div>
+      </div>
       <div id="listaModulos" class="modulos-grid"></div>
-
       <!-- PASE A PRÁCTICA OPERATIVA -->
       <div id="contenedorPase" class="pase-box hidden">
         <h3>Pase a Práctica Operativa Habilitado</h3>
-        <p style="font-size:14px; margin-top:6px;">
+        <p style="font-size:14px; margin-top:8px;">
           Has aprobado la fase teórica con un promedio de <strong id="pasePromedio">—</strong>%. El equipo operativo de <strong>Protección Civil, Gestión Integral del Riesgo y Bomberos (CMPC-GIRyBT) Tonatico</strong> ya puede programar tu sesión práctica de refuerzo.
         </p>
-        <p style="font-size:13px; margin-top:8px;">
-          <strong>Folio de Pase:</strong> <span id="paseFolio">—</span> ·
-          <strong>Vinculado a Constitución/Gestión de UIPC:</strong> <span id="paseUipc">—</span> ·
+        <div class="divider"></div>
+        <p style="font-size:13px; line-height:2;">
+          <strong>Folio de Pase:</strong> <span id="paseFolio" class="pase-folio">—</span><br/>
+          <strong>Vinculado a Constitución/Gestión de UIPC:</strong> <span id="paseUipc">—</span><br/>
           <strong>Estatus:</strong> <span id="paseEstatus">—</span>
         </p>
         <p class="nota-pequena">
-          Presenta este folio o comunícate al 721 141 0954 para coordinar el refuerzo práctico presencial.
+          Presenta este folio o comunícate al <strong>721 141 0954</strong> para coordinar el refuerzo práctico presencial.
         </p>
       </div>
     </section>
-
     <!-- PASO 3: LECTURA Y EVALUACIÓN DEL MÓDULO -->
     <section id="seccionEstudio" class="card hidden">
-      <button type="button" id="btnVolverModulos" class="btn btn-secundario" style="margin-bottom:12px;">← Volver a módulos</button>
+      <button type="button" id="btnVolverModulos" class="btn btn-secundario" style="margin-bottom:16px;">← Volver a módulos</button>
       <h2 id="tituloModuloActivo">Módulo</h2>
       <div id="contenidoTeorico" class="leccion-contenido"></div>
-
-      <h3>Evaluación del Módulo (Requiere mínimo 85%)</h3>
+      <h3>Evaluación del Módulo · Requiere mínimo 85%</h3>
       <form id="formExamen">
         <div id="contenedorPreguntas"></div>
-        <button type="submit" id="btnEnviarExamen" class="btn btn-naranja">Calificar Módulo</button>
+        <button type="submit" id="btnEnviarExamen" class="btn btn-naranja" style="margin-top:8px;">Calificar Módulo</button>
       </form>
-
       <div id="resultadoExamen" class="hidden"></div>
     </section>
   </main>
-
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbz0mt33VHoEJycJ_4eH6FSSBnrEArOA64414vDQfXBEwGS6XsscEMVH4oUGgowJ9TEz/exec";
     const MINIMO_APROBATORIO = 85;
-
     const MODULOS = [
       {
         id: 1,
@@ -499,7 +706,6 @@
         `
       }
     ];
-
     let estadoApp = {
       folio: "",
       nombre: "",
@@ -510,13 +716,10 @@
       moduloActual: null,
       preguntasActuales: []
     };
-
     const $ = (id) => document.getElementById(id);
-
     function guardarSesionLocal() {
       localStorage.setItem("cmpc_aula_tonatico", JSON.stringify(estadoApp));
     }
-
     function cargarSesionLocal() {
       try {
         const raw = localStorage.getItem("cmpc_aula_tonatico");
@@ -529,7 +732,6 @@
         }
       } catch (e) {}
     }
-
     async function postApi(payload) {
       const resp = await fetch(API_URL, {
         method: "POST",
@@ -538,24 +740,20 @@
       });
       return await resp.json();
     }
-
     async function getApi(paramsObj) {
       const url = new URL(API_URL);
       Object.keys(paramsObj).forEach((k) => url.searchParams.set(k, paramsObj[k]));
       const resp = await fetch(url.toString());
       return await resp.json();
     }
-
     $("btnToggleConsulta").addEventListener("click", () => {
       $("cajaConsultaFolio").classList.toggle("hidden");
     });
-
     $("formRegistro").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("errorRegistro").textContent = "";
       $("btnRegistrar").disabled = true;
       $("btnRegistrar").textContent = "Registrando...";
-
       try {
         const res = await postApi({
           action: "registrar_participante",
@@ -567,12 +765,10 @@
           motivo: $("motivo").value,
           establecimiento: $("establecimiento").value.trim() || "N/A"
         });
-
         if (!res.ok) {
           $("errorRegistro").textContent = res.error || "No se pudo completar el registro.";
           return;
         }
-
         estadoApp.folio = res.folio_alumno;
         estadoApp.nombre = res.nombre;
         estadoApp.sector = res.sector;
@@ -588,13 +784,11 @@
         $("btnRegistrar").textContent = "Iniciar Aula Virtual";
       }
     });
-
     $("btnBuscarFolio").addEventListener("click", async () => {
       const folioBuscado = $("inputFolioConsulta").value.trim().toUpperCase();
       if (!folioBuscado) return;
       $("errorRegistro").textContent = "";
       $("btnBuscarFolio").disabled = true;
-
       try {
         const res = await getApi({ action: "consultar_alumno", folio: folioBuscado });
         if (!res.ok) {
@@ -621,7 +815,6 @@
         $("btnBuscarFolio").disabled = false;
       }
     });
-
     async function sincronizarProgresoDesdeServidor() {
       if (!estadoApp.folio) return;
       const res = await getApi({ action: "consultar_alumno", folio: estadoApp.folio });
@@ -637,94 +830,86 @@
         guardarSesionLocal();
       }
     }
-
     function esModuloDesbloqueado(moduloId) {
       if (moduloId === 1) return true;
       const previo = estadoApp.progreso[moduloId - 1];
       return Boolean(previo && previo.aprobado);
     }
-
     function mostrarPanelModulos() {
       $("seccionRegistro").classList.add("hidden");
       $("seccionEstudio").classList.add("hidden");
       $("seccionModulos").classList.remove("hidden");
       $("pillFolio").classList.remove("hidden");
       $("lblFolioHeader").textContent = estadoApp.folio;
-
       $("infoNombre").textContent = estadoApp.nombre;
       $("infoSector").textContent = estadoApp.sector;
       $("infoMotivo").textContent = estadoApp.motivo;
-
       renderizarTarjetasModulos();
       verificarPaseVisible();
     }
-
     function renderizarTarjetasModulos() {
       const cont = $("listaModulos");
       cont.innerHTML = "";
-
       MODULOS.forEach((mod) => {
         const prog = estadoApp.progreso[mod.id];
         const aprobado = Boolean(prog && prog.aprobado);
         const desbloqueado = esModuloDesbloqueado(mod.id);
-
         const div = document.createElement("div");
         div.className = "modulo-box " + (aprobado ? "aprobado" : (!desbloqueado ? "bloqueado" : ""));
-
         let badgeHtml = `<span class="estado-tag tag-bloqueado">Bloqueado</span>`;
         if (aprobado) {
-          badgeHtml = `<span class="estado-tag tag-aprobado">Aprobado (${prog.calificacion}%)</span>`;
+          badgeHtml = `<span class="estado-tag tag-aprobado">Aprobado · ${prog.calificacion}%</span>`;
         } else if (desbloqueado) {
-          badgeHtml = `<span class="estado-tag tag-pendiente">Disponible (Mín. 85%)</span>`;
+          badgeHtml = `<span class="estado-tag tag-pendiente">Disponible · mín. 85%</span>`;
         }
-
         div.innerHTML = `
-          <div>
-            ${badgeHtml}
-            <h3 style="margin-top:8px;">${mod.titulo}</h3>
-            <p style="font-size:13px; color:var(--muted);">${mod.resumen}</p>
+          <div class="modulo-head">
+            <div class="modulo-num">${aprobado ? "✓" : mod.id}</div>
+            <div style="flex:1;">
+              ${badgeHtml}
+              <h3 style="margin-top:8px;">${mod.titulo}</h3>
+              <p style="font-size:13px; color:var(--muted); margin-top:4px;">${mod.resumen}</p>
+            </div>
           </div>
           <button type="button" class="btn ${aprobado ? "btn-secundario" : "btn-primario"}" ${!desbloqueado ? "disabled" : ""}>
-            ${aprobado ? "Repasar módulo" : (desbloqueado ? "Entrar al módulo" : "Aprueba el anterior")}
+            ${aprobado ? "Repasar módulo" : (desbloqueado ? "Entrar al módulo →" : "Aprueba el anterior")}
           </button>
         `;
-
         const btn = div.querySelector("button");
         btn.addEventListener("click", () => abrirModulo(mod));
         cont.appendChild(div);
       });
+      // Actualizar barra de progreso general
+      const aprobados = MODULOS.filter((m) => estadoApp.progreso[m.id] && estadoApp.progreso[m.id].aprobado).length;
+      $("progresoTexto").textContent = `${aprobados} / ${MODULOS.length} módulos aprobados`;
+      $("progresoBarra").style.width = (aprobados / MODULOS.length * 100) + "%";
     }
-
     function verificarPaseVisible() {
       const todosAprobados = MODULOS.every((m) => estadoApp.progreso[m.id] && estadoApp.progreso[m.id].aprobado);
       if (!todosAprobados) {
         $("contenedorPase").classList.add("hidden");
         return;
       }
-
       const suma = MODULOS.reduce((acc, m) => acc + Number(estadoApp.progreso[m.id].calificacion || 0), 0);
       const promedio = Math.round(suma / MODULOS.length);
       const requiereUipc = String(estadoApp.motivo || "").toUpperCase().includes("UIPC") ? "SÍ" : "NO";
-
       $("pasePromedio").textContent = promedio;
       $("paseFolio").textContent = "PASE-" + estadoApp.folio;
       $("paseUipc").textContent = requiereUipc;
       $("paseEstatus").textContent = "Aprobado en teoría — Listo para práctica operativa";
       $("contenedorPase").classList.remove("hidden");
     }
-
     async function abrirModulo(mod) {
       estadoApp.moduloActual = mod;
       $("seccionModulos").classList.add("hidden");
       $("seccionEstudio").classList.remove("hidden");
       $("resultadoExamen").classList.add("hidden");
       $("resultadoExamen").innerHTML = "";
-
+      window.scrollTo({ top: 0, behavior: "smooth" });
       $("tituloModuloActivo").textContent = mod.titulo;
       $("contenidoTeorico").innerHTML = mod.html;
       $("contenedorPreguntas").innerHTML = "<p style='font-size:13px; color:var(--muted);'>Cargando reactivos...</p>";
       $("btnEnviarExamen").disabled = true;
-
       try {
         const res = await getApi({
           action: "obtener_reactivos",
@@ -739,21 +924,17 @@
         $("btnEnviarExamen").disabled = false;
       }
     }
-
     function renderizarPreguntas() {
       const cont = $("contenedorPreguntas");
       cont.innerHTML = "";
-
       if (estadoApp.preguntasActuales.length === 0) {
         cont.innerHTML = "<p style='font-size:13px; color:var(--muted);'>No hay preguntas registradas para este módulo en Banco_Reactivos.</p>";
         $("btnEnviarExamen").disabled = true;
         return;
       }
-
       estadoApp.preguntasActuales.forEach((preg, idx) => {
         const card = document.createElement("div");
         card.className = "pregunta-card";
-
         let opcionesHtml = "";
         ["A", "B", "C"].forEach((letra) => {
           const textoOp = preg.opciones[letra];
@@ -766,19 +947,16 @@
             `;
           }
         });
-
         card.innerHTML = `
-          <p style="font-weight:600; font-size:14px;">${idx + 1}. ${preg.pregunta}</p>
+          <p>${idx + 1}. ${preg.pregunta}</p>
           ${opcionesHtml}
         `;
         cont.appendChild(card);
       });
     }
-
     $("formExamen").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!estadoApp.moduloActual) return;
-
       const respuestas = {};
       for (const preg of estadoApp.preguntasActuales) {
         const sel = document.querySelector(`input[name="preg_${preg.id}"]:checked`);
@@ -788,10 +966,8 @@
         }
         respuestas[preg.id] = sel.value;
       }
-
       $("btnEnviarExamen").disabled = true;
       $("btnEnviarExamen").textContent = "Calificando...";
-
       try {
         const res = await postApi({
           action: "evaluar_modulo",
@@ -800,14 +976,12 @@
           nombre_modulo: estadoApp.moduloActual.titulo,
           respuestas: respuestas
         });
-
         if (!res.ok) {
           $("resultadoExamen").className = "resultado-box res-fail";
           $("resultadoExamen").innerHTML = res.error || "No se pudo evaluar el módulo.";
           $("resultadoExamen").classList.remove("hidden");
           return;
         }
-
         const prev = estadoApp.progreso[estadoApp.moduloActual.id] || { intentos: 0, aprobado: false, calificacion: 0 };
         estadoApp.progreso[estadoApp.moduloActual.id] = {
           intentos: prev.intentos + 1,
@@ -815,15 +989,13 @@
           aprobado: prev.aprobado || res.aprobado
         };
         guardarSesionLocal();
-
         const resBox = $("resultadoExamen");
         resBox.classList.remove("hidden");
-
         if (res.aprobado) {
           resBox.className = "resultado-box res-ok";
           let extraPase = "";
           if (res.pase_practica && res.pase_practica.habilitado) {
-            extraPase = `<p style="margin-top:8px;"><strong>¡Todos los módulos aprobados!</strong> Tu pase a práctica operativa es <strong>${res.pase_practica.folio_pase}</strong>.</p>`;
+            extraPase = `<p style="margin-top:10px;"><strong>¡Todos los módulos aprobados!</strong> Tu pase a práctica operativa es <strong>${res.pase_practica.folio_pase}</strong>.</p>`;
           }
           resBox.innerHTML = `
             <strong>¡Módulo aprobado con ${res.calificacion}%!</strong> (${res.aciertos}/${res.total} aciertos · mínimo requerido: ${MINIMO_APROBATORIO}%).
@@ -833,7 +1005,7 @@
           resBox.className = "resultado-box res-fail";
           let retroHtml = "";
           if (Array.isArray(res.retroalimentacion) && res.retroalimentacion.length > 0) {
-            retroHtml = "<ul style='margin-top:8px; margin-left:18px;'>" +
+            retroHtml = "<ul style='margin-top:10px; margin-left:18px;'>" +
               res.retroalimentacion.map((r) => `<li><strong>${r.pregunta}:</strong> ${r.nota}</li>`).join("") +
               "</ul>";
           }
@@ -851,11 +1023,10 @@
         $("btnEnviarExamen").textContent = "Calificar Módulo";
       }
     });
-
     $("btnVolverModulos").addEventListener("click", () => {
       mostrarPanelModulos();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
     $("btnCambiarAlumno").addEventListener("click", () => {
       localStorage.removeItem("cmpc_aula_tonatico");
       estadoApp = {
@@ -872,8 +1043,8 @@
       $("seccionModulos").classList.add("hidden");
       $("seccionEstudio").classList.add("hidden");
       $("seccionRegistro").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
-
     cargarSesionLocal();
   </script>
 </body>
