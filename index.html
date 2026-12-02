@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula Virtual | CMPC-GIRyBT Tonatico</title>
+  <style>
+    :root {
+      --guinda: #6a1b2d;
+      --guinda-oscuro: #46101c;
+      --naranja: #d95d1e;
+      --naranja-claro: #fff3eb;
+      --verde: #1b6b43;
+      --verde-claro: #e9f7ef;
+      --gris-bg: #f4f5f7;
+      --blanco: #ffffff;
+      --texto: #1e242b;
+      --muted: #5c6672;
+      --borde: #dce1e7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--gris-bg);
+      color: var(--texto);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--guinda-oscuro), var(--guinda));
+      color: var(--blanco);
+      padding: 20px 18px;
+      border-bottom: 4px solid var(--naranja);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-top {
+      display: inline-block;
+      background: rgba(255,255,255,0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    h1 { font-size: 22px; line-height: 1.25; }
+    .subtitulo { font-size: 13px; opacity: 0.92; margin-top: 4px; }
+
+    .folio-pill {
+      background: var(--blanco);
+      color: var(--guinda-oscuro);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px 40px;
+    }
+
+    .card {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .aviso-uipc {
+      background: var(--naranja-claro);
+      border-left: 5px solid var(--naranja);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+
+    .aviso-uipc strong { color: var(--guinda-oscuro); }
+
+    h2 {
+      font-size: 18px;
+      color: var(--guinda);
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: var(--texto);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--texto);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--blanco);
+      color: var(--texto);
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid var(--naranja);
+      border-color: var(--naranja);
+    }
+
+    .btn {
+      display: inline-block;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.05s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primario {
+      background: var(--guinda);
+      color: var(--blanco);
+    }
+
+    .btn-naranja {
+      background: var(--naranja);
+      color: var(--blanco);
+    }
+
+    .btn-secundario {
+      background: #e9edf2;
+      color: var(--texto);
+    }
+
+    .modulos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .modulo-box {
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 14px;
+      background: #fafbfc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modulo-box.aprobado {
+      border-color: var(--verde);
+      background: var(--verde-claro);
+    }
+
+    .modulo-box.bloqueado {
+      opacity: 0.65;
+    }
+
+    .estado-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      width: fit-content;
+    }
+
+    .tag-pendiente { background: #fff0c2; color: #7a5200; }
+    .tag-aprobado { background: #c8edd8; color: var(--verde); }
+    .tag-bloqueado { background: #e2e6ec; color: var(--muted); }
+
+    .leccion-contenido {
+      background: #f9fafb;
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .leccion-contenido ul {
+      margin-left: 20px;
+      margin-top: 8px;
+    }
+
+    .pregunta-card {
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+      background: var(--blanco);
+    }
+
+    .opcion-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid #e5e9ef;
+      border-radius: 8px;
+      margin-top: 6px;
+      cursor: pointer;
+      font-weight: 400;
+    }
+
+    .opcion-label input { width: auto; margin-top: 3px; }
+
+    .resultado-box {
+      padding: 16px;
+      border-radius: 10px;
+      margin-top: 14px;
+      font-size: 14px;
+    }
+
+    .res-ok { background: var(--verde-claro); border: 1px solid var(--verde); color: #12472c; }
+    .res-fail { background: #fdecec; border: 1px solid #c92a2a; color: #7c1515; }
+
+    .pase-box {
+      border: 2px dashed var(--verde);
+      background: var(--verde-claro);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .hidden { display: none; }
+    .msg-error { color: #b42318; font-size: 13px; margin-top: 8px; font-weight: 600; }
+    .nota-pequena { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="badge-top">CMPC-GIRyBT TONATICO · CAPACITACIÓN TEÓRICO-PRÁCTICA</div>
+        <h1>Aula Virtual de Protección Civil y Bomberos</h1>
+        <div class="subtitulo">Negocios, Escuelas y Ciudadanía · Aprobación mínima del 85% para práctica operativa</div>
+      </div>
+      <div id="pillFolio" class="folio-pill hidden">Folio: <span id="lblFolioHeader">—</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="aviso-uipc">
+      <strong>Primero teoría (mínimo 85%), después práctica operativa:</strong> En esta aula adquieres las bases preventivas y, al aprobar los módulos, el equipo operativo de la CMPC-GIRyBT Tonatico refuerza tus conocimientos en campo. Parte esencial de esta capacitación es orientar la <strong>Constitución de Unidades Internas de Protección Civil (UIPC)</strong> en negocios, escuelas y centros de trabajo.
+    </div>
+
+    <!-- PASO 1: REGISTRO O CONSULTA DE FOLIO -->
+    <section id="seccionRegistro" class="card">
+      <h2>1. Registro de Participante o Consulta de Folio</h2>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">
+        Completa tus datos para iniciar el aula o ingresa tu folio si ya estabas registrado.
+      </p>
+
+      <form id="formRegistro">
+        <div class="grid-2">
+          <div>
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" required placeholder="Ej. María Elena López" />
+          </div>
+          <div>
+            <label for="curp">CURP o Identificación *</label>
+            <input type="text" id="curp" required placeholder="CURP o folio de identificación" />
+          </div>
+          <div>
+            <label for="telefono">Teléfono / WhatsApp *</label>
+            <input type="tel" id="telefono" required placeholder="721 000 0000" />
+          </div>
+          <div>
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" placeholder="correo@ejemplo.com" />
+          </div>
+          <div>
+            <label for="sector">Sector *</label>
+            <select id="sector" required>
+              <option value="Negocio / Comercio">Negocio / Comercio</option>
+              <option value="Escuela / Institución">Escuela / Institución</option>
+              <option value="Ciudadanía">Ciudadanía</option>
+            </select>
+          </div>
+          <div>
+            <label for="motivo">Motivo de capacitación *</label>
+            <select id="motivo" required>
+              <option value="Constitución de UIPC">Constitución de UIPC (Unidad Interna de Protección Civil)</option>
+              <option value="Actualización de UIPC">Actualización de UIPC existente</option>
+              <option value="Capacitación Ciudadana">Capacitación Ciudadana / Prevención</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <label for="establecimiento">Nombre del negocio, escuela o institución (si aplica)</label>
+          <input type="text" id="establecimiento" placeholder="Ej. Primaria Benito Juárez / Abarrotes Tonatico" />
+        </div>
+
+        <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button type="submit" id="btnRegistrar" class="btn btn-primario">Iniciar Aula Virtual</button>
+          <button type="button" id="btnToggleConsulta" class="btn btn-secundario">Ya tengo folio</button>
+        </div>
+        <div id="errorRegistro" class="msg-error"></div>
+      </form>
+
+      <div id="cajaConsultaFolio" class="hidden" style="margin-top:16px; padding-top:14px; border-top:1px solid var(--borde);">
+        <label for="inputFolioConsulta">Ingresa tu folio de alumno (Ej. AV-TON-2026-0001)</label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input type="text" id="inputFolioConsulta" style="max-width:280px;" placeholder="AV-TON-2026-0001" />
+          <button type="button" id="btnBuscarFolio" class="btn btn-naranja">Cargar avance</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PASO 2: PANEL DE MÓDULOS -->
+    <section id="seccionModulos" class="card hidden">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; align-items:center;">
+        <div>
+          <h2>2. Módulos Teóricos (Mínimo 85% para aprobar)</h2>
+          <p style="font-size:13px; color:var(--muted);">
+            Participante: <strong id="infoNombre">—</strong> · Sector: <strong id="infoSector">—</strong> · Motivo: <strong id="infoMotivo">—</strong>
+          </p>
+        </div>
+        <button type="button" id="btnCambiarAlumno" class="btn btn-secundario">Cambiar / Salir</button>
+      </div>
+
+      <div id="listaModulos" class="modulos-grid"></div>
+
+      <!-- PASE A PRÁCTICA OPERATIVA -->
+      <div id="contenedorPase" class="pase-box hidden">
+        <h3>Pase a Práctica Operativa Habilitado</h3>
+        <p style="font-size:14px; margin-top:6px;">
+          Has aprobado la fase teórica con un promedio de <strong id="pasePromedio">—</strong>%. El equipo operativo de la <strong>CMPC-GIRyBT Tonatico</strong> ya puede programar tu sesión práctica de refuerzo.
+        </p>
+        <p style="font-size:13px; margin-top:8px;">
+          <strong>Folio de Pase:</strong> <span id="paseFolio">—</span> ·
+          <strong>Vinculado a Constitución/Gestión de UIPC:</strong> <span id="paseUipc">—</span> ·
+          <strong>Estatus:</strong> <span id="paseEstatus">—</span>
+        </p>
+        <p class="nota-pequena">
+          Presenta este folio o comunícate al 721 141 0954 para coordinar el refuerzo práctico presencial.
+        </p>
+      </div>
+    </section>
+
+    <!-- PASO 3: LECTURA Y EVALUACIÓN DEL MÓDULO -->
+    <section id="seccionEstudio" class="card hidden">
+      <button type="button" id="btnVolverModulos" class="btn btn-secundario" style="margin-bottom:12px;">← Volver a módulos</button>
+      <h2 id="tituloModuloActivo">Módulo</h2>
+      <div id="contenidoTeorico" class="leccion-contenido"></div>
+
+      <h3>Evaluación del Módulo (Requ
